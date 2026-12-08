@@ -1113,7 +1113,7 @@ rec({id:'g-beansprout',name:'豆芽菜碎粥',e:'🌱',cat:'大寶寶粥',stages
     if(fs.some(f=>MEAT.includes(f))){
       r.gt={fit:'不建議',order:'—',ratio:'—',batch:'—',split:'—',after:'—',manual:'說明書寫明本機不具絞肉功能。請先把肉完全煮熟，再用攪拌棒（食物調理棒）打泥；有粥的部分可另外煮好再混合。'};
     }else if(fs.includes('rice')&&fs.every(f=>GRAIN.includes(f))){
-      r.gt=Object.assign({},r.gt,{fit:'可對照',mode:'綿粥',basis:'原廠「白粥」：大米 60g＋飲用水，選「綿粥」。',ratio:'約 1：10（大米 60g 加水到 600ml 刻度）；水量不可低於 300ml 刻度',batch:GT_STD_CAP});
+      r.gt=Object.assign({},r.gt,{fit:'可對照',mode:'綿粥',basis:'原廠「白粥」：大米 60g＋飲用水，選「綿粥」。',ratio:'說明書未寫固定水量，請在 300～600ml 刻度之間',batch:GT_STD_CAP});
     }else if(fs.includes('rice')){
       r.gt=Object.assign({},r.gt,{fit:'可對照',mode:'輔食',basis:'原廠「胡蘿蔔米糊」「南瓜糊」：蔬菜切丁 30g＋大米 40g＋飲用水，選「輔食」。',order:'蔬菜切成約 1.5cm 小丁 → 大米 → 飲用水',ratio:'水量在 300～600ml 刻度之間',batch:GT_STD_CAP});
     }else{
