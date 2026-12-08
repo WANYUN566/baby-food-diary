@@ -608,6 +608,7 @@ const SOURCES = {
   GT_OFF:{t:'Giaretti 珈樂堤官網｜GT-MEB01 商品頁（內建10種模式行程）',u:'https://www.giaretti.com.tw/products/%E3%80%90%E7%BE%A9%E5%A4%A7%E5%88%A9giaretti%E7%8F%88%E6%A8%82%E5%A0%A4%E3%80%91%E5%85%A8%E8%87%AA%E5%8B%95%E6%99%BA%E8%83%BD%E7%BE%8E%E5%9E%8B%E4%BA%8C%E5%90%88%E4%B8%80%E8%AA%BF%E7%90%86%E9%A4%8A%E7%94%9F%E6%A9%9Fgt-meb01'},
   GT_MAN:{t:'Giaretti 珈樂堤官網｜使用說明書下載（GT-MEB01 / GT-MEB-HP）',u:'https://www.giaretti.com.tw/pages/%E4%BD%BF%E7%94%A8%E8%AA%AA%E6%98%8E%E6%9B%B8%E4%B8%8B%E8%BC%89'},
   GT_RET:{t:'俏媽咪親子生活館（經銷商）｜GT-MEB01 規格：110V／500W／容量600ml',u:'https://www.chaumami.com.tw/products/italy-giaretti-fully-automatic-intelligent-beauty-two-in-one-conditioning-and-health-machinesoy-milk-machinestaple-foodjuice-machine'},
+  GT_PAPER:{t:'Giaretti GT-MEB01 原廠紙本使用說明書（家長逐頁對照；電子版可至官網下載頁）',u:'https://www.giaretti.com.tw/pages/%E4%BD%BF%E7%94%A8%E8%AA%AA%E6%98%8E%E6%9B%B8%E4%B8%8B%E8%BC%89'},
   GT_BLOG:{t:'使用者部落格（非原廠資料）｜Giaretti 養身調理機 10 種模式使用心得',u:'https://nicole96.com/giarettisoymilkmachine/'},
   TFDA_NUT:{t:'衛福部食藥署｜食品營養成分資料庫（查詢含鐵量等數值用）',u:'https://consumer.fda.gov.tw/Food/TFND.aspx?nodeID=178'},
   PARENT:{t:'家長自行新增（未經查證）',u:''}
@@ -720,8 +721,8 @@ function trialRef(f){
 const OBS_TEXT = '一般參考：多份衛教建議一次一種新食物並觀察約 3～5 天（不同資料為 3～7 天不等）。這不是所有寶寶唯一適用的標準；若醫師另有指示，以醫師指示為優先。';
 
 /* ===================== 食譜資料庫 ===================== */
-const GT_STD_MODE = '尚待說明書確認（官網僅寫「內建10種模式行程」；第三方使用心得提到有「輔食」等模式，未經原廠資料核實）';
-const GT_STD_CAP = '總量（食材＋液體）不可超過原廠標示容量（經銷商規格為600ml）及杯內最高水位線；最低水位以說明書為準。';
+const GT_STD_MODE = '說明書未列出對應的寶寶泥模式';
+const GT_STD_CAP = '食材＋水的總量要在杯身刻度「最低300ml～最高600ml」之間（原廠說明書）。';
 const STORE_STD = '建議現做現吃。分裝冷凍：放涼後小份量密封、標示日期，日本市川市衛教建議約1週內吃完、解凍後必須再加熱、只解凍要吃的量。冷藏可放幾天：各資料說法不一，尚待確認，請盡早食用。';
 const REHEAT_STD = '加熱至整份熱透（中心也要熱），攪拌均勻後放涼至適口溫度，先滴在大人手腕內側試溫。寶寶吃剩、沾過口水的不要留到下一餐。';
 const R = [];
@@ -873,17 +874,17 @@ rec({id:'r-finger-carrot',name:'軟煮紅蘿蔔條（手指食物）',e:'🥕',c
 
 /* Giaretti 已知資訊 */
 const GT_INFO = [
-  ['型號','GT-MEB01','官網','GT_OFF'],
-  ['品名','全自動智能美型二合一調理養生機（官網）／全自動美型營養調理機（部分通路）','官網、通路','GT_OFF'],
+  ['型號','GT-MEB01','說明書','GT_PAPER'],
+  ['杯組','攪拌杯（有刀頭）、養生壺（附濾網）','說明書','GT_PAPER'],
+  ['水位','最低 300ml、最高 600ml（杯身刻度 300／400／500／600）','說明書','GT_PAPER'],
+  ['配件','量杯（一杯約 20g）、清潔刷、電源線','說明書','GT_PAPER'],
   ['額定電壓／頻率','110V／60Hz','經銷商規格','GT_RET'],
   ['總額定消耗電功率','500W','經銷商規格','GT_RET'],
-  ['容量','600ml','經銷商規格（請以說明書及杯身刻度為準）','GT_RET'],
-  ['加熱','有加熱調理功能（智能加熱調理機）','官網','GT_OFF'],
-  ['內建行程數量','官網寫「內建10種模式行程」，部分通路寫「20種行程」——說法不一，尚待說明書確認','官網／通路','GT_OFF'],
   ['刀頭／內膽','304不鏽鋼攪拌刀頭、耐熱玻璃內膽','官網','GT_OFF'],
-  ['模式名稱、時間、溫度','尚待說明書確認','—','GT_MAN']
+  ['不具備的功能','研磨、乾磨、打粉、絞肉、打排骨或龍骨等骨頭','說明書','GT_PAPER']
 ];
-const GT_BLOG_MODES = ['豆漿','輔食','五穀漿','綿粥（原文作「棉粥」）','營養湯','果汁','奶昔','玉米汁','預約','清洗'];
+const GT_MODES_CUP = ['豆漿','輔食','五穀漿','營養湯','綿粥','玉米汁','果汁','奶昔'];
+const GT_PRESET_MODES = ['豆漿','輔食','五穀漿','營養湯','綿粥','玉米汁'];
 
 /* ===================== 擴充食材（v6） ===================== */
 Object.assign(SOURCES,{
@@ -1101,6 +1102,25 @@ if(!hasSingle('ricecereal'))rec({id:'g-ricecereal',name:'嬰兒米精糊',e:'�
   prep:['選嬰兒專用、無添加糖的米精。'],steps:['依包裝說明的比例，加入溫開水或奶調成糊。','攪拌到沒有結塊。','用湯匙餵，不要加進奶瓶。'],tex:'滑順糊狀。',nut:'醣類；部分產品有強化鐵。',pair:['pumpkin','banana'],gt:GT_NONEED('依包裝沖調'),notes:['調好的米精盡快吃完，吃剩不要留到下一餐。'],src:['VGH','NHS']});
 rec({id:'g-beansprout',name:'豆芽菜碎粥',e:'🌱',cat:'大寶寶粥',stages:['late'],ing:[['rice','30','ml'],['beansprout','20','克']],liq:C5.liq,
   prep:['豆芽菜洗淨、去除根鬚。'],steps:['米與水煮成五倍粥。','豆芽菜另外煮軟後切成極細碎。','拌入粥中再煮滾一下。'],tex:'軟粥帶極細碎菜末。',nut:'水分與維生素C。',pair:['pork','carrot'],gt:GT_NO('鍋煮'),notes:['細長脆的條狀不易吞嚥，一定要切碎。'],src:['MHLW19','CDC']});
+
+/* ===================== 依原廠說明書重新標示調理機適用性 ===================== */
+(function(){
+  const MEAT=['chicken','pork','beef','fish','duck','lamb','chickenliver','porkliver','salmon','seabream','seabass','milkfish','whitebait','tuna','shrimp','crab','shellfish','squid'];
+  const GRAIN=['rice','millet','germrice','brownrice','purplerice','quinoa'];
+  R.forEach(r=>{
+    if(r.gt.fit!=='待確認')return;
+    const fs=recFoods(r);
+    if(fs.some(f=>MEAT.includes(f))){
+      r.gt={fit:'不建議',order:'—',ratio:'—',batch:'—',split:'—',after:'—',manual:'說明書寫明本機不具絞肉功能。請先把肉完全煮熟，再用攪拌棒（食物調理棒）打泥；有粥的部分可另外煮好再混合。'};
+    }else if(fs.includes('rice')&&fs.every(f=>GRAIN.includes(f))){
+      r.gt=Object.assign({},r.gt,{fit:'可對照',mode:'綿粥',basis:'原廠「白粥」：大米 60g＋飲用水，選「綿粥」。',ratio:'約 1：10（大米 60g 加水到 600ml 刻度）；水量不可低於 300ml 刻度',batch:GT_STD_CAP});
+    }else if(fs.includes('rice')){
+      r.gt=Object.assign({},r.gt,{fit:'可對照',mode:'輔食',basis:'原廠「胡蘿蔔米糊」「南瓜糊」：蔬菜切丁 30g＋大米 40g＋飲用水，選「輔食」。',order:'蔬菜切成約 1.5cm 小丁 → 大米 → 飲用水',ratio:'水量在 300～600ml 刻度之間',batch:GT_STD_CAP});
+    }else{
+      r.gt=Object.assign({},r.gt,{fit:'小量不適用',order:'—',ratio:'—',batch:GT_STD_CAP,split:'一次只做 1～3 匙時，量遠低於最低水位 300ml，機器不適用',after:'確認無顆粒、無纖維塊，必要時過篩'});
+    }
+  });
+})();
 
 /* ===================== 可愛食材圖示（自繪 SVG） ===================== */
 const IC_LINE='#7A5A4A';
@@ -1570,27 +1590,59 @@ function vRecipe(id){
   <div class="sec-t">🫙 Giaretti GT-MEB01 使用標示</div>
   <div class="card" style="background:var(--beige)"><dl class="kv">
    <dt>是否適合使用</dt><dd>${fitChip(g.fit)}</dd>
-   <dt>建議原廠模式</dt><dd>${g.fit==='待確認'?`<span class="pending">尚待說明書確認</span> ${esc(GT_STD_MODE)}`:'—'}</dd>
+   <dt>建議原廠模式</dt><dd>${g.mode?`<b>「${esc(g.mode)}」</b>　${esc(g.basis||'')}`:(g.fit==='小量不適用'?esc(GT_STD_MODE)+'；想一次做大量時，可改做成米泥，參考「輔食」模式。':'—')}</dd>
    <dt>食材放入順序</dt><dd>${esc(g.order)}</dd><dt>食材與液體比例</dt><dd>${esc(g.ratio)}</dd><dt>建議製作量</dt><dd>${esc(g.batch)}</dd>
    <dt>是否需分批</dt><dd>${esc(g.split)}</dd><dt>完成後質地確認</dt><dd>${esc(g.after)}</dd><dt>手動替代方法</dt><dd>${esc(g.manual)}</dd></dl>
-   <div class="notice warn mt">使用調理機後仍要確認：食材是否<b>完全煮熟</b>、質地是否適合寶寶、溫度是否適口。模式名稱、時間與溫度請以原廠說明書為準。</div></div>
-  ${srcLinks(r.src.concat(g.fit==='待確認'?['GT_OFF','GT_RET']:[]))}
+   <div class="notice warn mt">使用調理機後仍要確認：食材是否<b>完全煮熟</b>、質地是否適合寶寶、溫度是否適口。熱的液體倒出時可能噴出蒸氣，小心燙傷；做完一個循環要休息 30 分鐘才能再用。</div></div>
+  ${srcLinks(r.src.concat(g.fit==='不需要'?[]:['GT_PAPER']))}
   </div></div>`;
 }
-function fitChip(f){return {'待確認':'<span class="pending">可能適用，模式尚待說明書確認</span>','不建議':'<span class="chip st-paused">不建議使用調理機</span>','不需要':'<span class="chip st-untried">不需要調理機</span>'}[f]||esc(f);}
+function fitChip(f){return {'可對照':'<span class="chip st-tried">說明書有對應模式</span>','小量不適用':'<span class="chip st-observing">小量不適用，請手動</span>','待確認':'<span class="pending">可能適用，模式尚待說明書確認</span>','不建議':'<span class="chip st-paused">不建議使用調理機</span>','不需要':'<span class="chip st-untried">不需要調理機</span>'}[f]||esc(f);}
 
 /* ===================== Giaretti 專區 ===================== */
-VIEWS.giaretti = () => `<h1>🫙 Giaretti GT-MEB01 調理機專區</h1><p class="sub">只列出可查證的資訊；未經原廠說明書確認的內容一律標示「尚待說明書確認」。</p>
-  <div class="notice warn"><b>目前尚未取得可讀取的原廠說明書文字</b>（官網提供 Google Drive 下載連結，但此工具無法讀取內容）。因此本工具<b>不提供</b>任何模式的精確時間、溫度，也不假設某個模式可以處理所有食材。請下載說明書後，將確認結果記在下方「我的說明書確認紀錄」。<div class="mt"><a href="${esc(SOURCES.GT_MAN.u)}" target="_blank" rel="noopener" class="btn sm sec">前往官網說明書下載頁</a></div></div>
-  <div class="card mt"><h2>已知商品資訊</h2><table class="tbl"><tr><th>項目</th><th>內容</th><th>來源</th></tr>${GT_INFO.map(r=>`<tr><td>${esc(r[0])}</td><td>${r[1].includes('待')?`<span class="pending">${esc(r[1])}</span>`:esc(r[1])}</td><td><a href="${esc(SOURCES[r[3]].u)}" target="_blank" rel="noopener">${esc(r[2])}</a></td></tr>`).join('')}</table></div>
-  <div class="card mt"><h2>第三方記載的模式名稱（未核實）</h2><p class="sub">以下名稱來自使用者部落格心得，<b>不是原廠資料</b>，在對照說明書前請勿當成正式模式使用。</p><div class="chips">${GT_BLOG_MODES.map(m=>`<span class="chip st-untried">${esc(m)}｜待確認</span>`).join('')}</div>${srcLinks(['GT_BLOG'])}</div>
-  <div class="card mt"><h2>使用限制與安全提醒</h2><ul>
-   <li>不可超過原廠規定的容量與最高水位線（經銷商規格容量為600ml，實際以杯身刻度為準）。</li>
-   <li>不自行假設任何自動行程可以把生肉、生魚完全煮熟；肉類與魚類建議先另外煮熟再打泥，魚肉必須手動挑刺。</li>
-   <li>完成後務必確認食材已完全煮熟、沒有顆粒或纖維塊，並放涼至適口溫度。</li>
-   <li>量太少時機器可能無法打均勻，可改用攪拌棒、食物調理棒或篩網。</li>
-   <li>每份食譜都附有手動製作方法。</li></ul></div>
-  <div class="card mt"><h2>我的說明書確認紀錄</h2><p class="sub">建議確認：各模式名稱與是否加熱、最高／最低水位、哪些模式適合副食品、能否處理生食材、清洗方式。</p><textarea id="gtnotes" style="min-height:120px" placeholder="例：說明書第X頁，「輔食」模式會加熱，最低水位為…">${esc(S.gtNotes)}</textarea><div class="row mt"><span class="sp"></span><button class="btn sm" data-a="saveGt">儲存</button></div></div>
+VIEWS.giaretti = () => `<h1>🫙 Giaretti GT-MEB01 調理機專區</h1><p class="sub">以下資訊已對照原廠紙本說明書；說明書沒寫的，本工具不自行假設。</p>
+  <div class="notice">✅ <b>已對照原廠說明書確認</b>：模式名稱、水位、操作方式、安全警告與清潔方式。本頁只整理和副食品有關的內容；說明書中加了蜂蜜、糖、鹽或以牛奶為主的大人食譜不收錄（<b>蜂蜜一歲以下不可食用</b>）。</div>
+  <div class="card mt"><h2>商品資訊</h2><table class="tbl"><tr><th>項目</th><th>內容</th><th>來源</th></tr>${GT_INFO.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td><a href="${esc(SOURCES[r[3]].u)}" target="_blank" rel="noopener">${esc(r[2])}</a></td></tr>`).join('')}</table></div>
+  <div class="card mt"><h2>說明書確認的模式</h2>
+   <p class="sub"><b>攪拌杯</b>（開機預設顯示「豆漿」）：</p><div class="chips">${GT_MODES_CUP.map(m=>`<span class="chip ${['輔食','綿粥'].includes(m)?'st-tried':'st-untried'}">${esc(m)}</span>`).join('')}</div>
+   <p class="sub mt"><b>養生壺</b>：開機預設顯示「煮沸除氯」。</p>
+   <p class="sub mt">和副食品有關的是 <b>「輔食」</b>與<b>「綿粥」</b>：</p>
+   <table class="tbl"><tr><th>模式</th><th>原廠食譜</th><th>材料</th></tr>
+    <tr><td style="white-space:nowrap">輔食</td><td>米糊</td><td>大米 60g</td></tr>
+    <tr><td style="white-space:nowrap">輔食</td><td>胡蘿蔔米糊</td><td>胡蘿蔔（切丁）30g、大米 40g</td></tr>
+    <tr><td style="white-space:nowrap">輔食</td><td>南瓜糊</td><td>南瓜（切丁）30g、大米 40g</td></tr>
+    <tr><td style="white-space:nowrap">輔食</td><td>山藥糊</td><td>山藥（切丁）30g、大米 40g</td></tr>
+    <tr><td style="white-space:nowrap">綿粥</td><td>白粥</td><td>大米 60g</td></tr>
+    <tr><td style="white-space:nowrap">綿粥</td><td>番薯粥</td><td>番薯（切丁）50g、大米 40g</td></tr>
+    <tr><td style="white-space:nowrap">綿粥</td><td>青菜粥</td><td>小白菜 40g、大米 40g</td></tr></table>
+   <p class="sub mt">做法都是：食材洗淨放入攪拌杯 → 加飲用水（300～600ml 刻度之間）→ 蓋好蓋子 → 選模式 → 等程序完成。說明書沒有寫固定水量。</p></div>
+  <div class="card mt"><h2>操作方式</h2><ol class="steps">
+   <li>食材切成約 1.5×1.5cm 小塊，放入攪拌杯。</li>
+   <li>加飲用水，<b>不能超過 600ml、也不能低於 300ml</b> 刻度。</li>
+   <li>杯蓋提手對準杯子手把蓋好，檢查密封圈不能漏裝。</li>
+   <li>杯子對準底座放穩，不能晃動。</li>
+   <li>插上電源，「嗶」一聲後螢幕顯示「輕按開機」。</li>
+   <li>輕按螢幕開機 → 轉旋鈕選模式 → 短按螢幕開始，螢幕會顯示模式和倒數時間。</li>
+   <li>運轉中<b>長按 3 秒</b>可取消，回到待機。</li></ol>
+   <p class="sub mt">熱飲程序顯示的是<b>沸騰後</b>的時間，沸騰前要等多久會因食材和室溫不同，屬正常現象。</p>
+   <dl class="kv mt"><dt>預約</dt><dd>只有攪拌杯能用。預設 4 小時，可選 1～12 小時；可預約豆漿、輔食、五穀漿、營養湯、綿粥、玉米汁。運轉中取下杯蓋會停止並顯示「請蓋好杯蓋」，蓋回後繼續。</dd>
+   <dt>記憶</dt><dd>加熱中打開杯蓋，3 分鐘內蓋回會接著做；斷電或提起杯子，1 分鐘內恢復會接著做。</dd></dl></div>
+  <div class="card mt"><h2>⚠ 安全提醒</h2><ul>
+   <li><b>短暫離開也要拔掉插頭</b>，以免故障或起火。</li>
+   <li>加熱時蒸氣從頂部冒出是正常的，<b>不能蓋住蒸氣孔</b>；倒出熱液體時可能突然噴出，小心燙傷。使用中機身表面很燙，不要觸摸。</li>
+   <li>運轉中不能直接提起杯子，要先斷電停止。</li>
+   <li><b>做完一個循環要休息 30 分鐘</b>才能再用。一天要做兩批副食品時，中間要隔開。</li>
+   <li><b>本機不具備絞肉、研磨、打粉功能</b>：肉類、魚類請先煮熟，再用攪拌棒打泥，魚肉一定要手動挑刺。</li>
+   <li>一次只做 1～3 匙時，量遠低於最低水位 300ml，請改用攪拌棒或湯匙壓泥。</li>
+   <li>完成後確認食材完全煮熟、沒有顆粒或纖維塊，並放涼到適口溫度。</li></ul></div>
+  <div class="card mt"><h2>清潔方式</h2><ul>
+   <li><b>底座和杯底不能水洗或泡水</b>，以免觸電、短路。拔插頭時手要是乾的。</li>
+   <li>清潔前先關機、拔插頭，等機器完全冷卻。</li>
+   <li>攪拌杯、養生壺冷卻後沖洗乾淨，用擰乾的濕布或海綿擦拭；<b>刀片鋒利</b>，小心割傷。</li>
+   <li><b>不能放洗碗機</b>；不能用稀釋劑、揮發油、鋼刷、化學除塵布。</li>
+   <li>有水垢時：倒入 300ml 白醋，選「煮沸除氯」或熱飲功能加熱約 10 分鐘，再浸泡 30 分鐘，最後沖洗晾乾。</li>
+   <li>長期不用時拔掉插頭，晾乾後包好放在乾燥處。</li></ul>${srcLinks(['GT_PAPER'])}</div>
+  <div class="card mt"><h2>我的使用筆記</h2><p class="sub">記下自己實際使用的心得，例如水量、濃稠度、寶寶接受度。</p><textarea id="gtnotes" style="min-height:120px" placeholder="可記下自己的使用心得，例如：米糊用 400ml 水濃稠度剛好">${esc(S.gtNotes)}</textarea><div class="row mt"><span class="sp"></span><button class="btn sm" data-a="saveGt">儲存</button></div></div>
   <div class="card mt"><h2>調理機食譜適用性一覽</h2><table class="tbl"><tr><th>食譜</th><th>階段</th><th>適用性</th><th>手動替代</th></tr>${R.map(r=>`<tr data-a="go" data-h="recipe-${r.id}" style="cursor:pointer"><td>${ic(rIconId(r),18)} ${esc(r.name)}</td><td>${r.stages.map(s=>STAGES[s].n).join('、')}</td><td>${fitChip(r.gt.fit)}</td><td style="font-size:13px">${esc(r.gt.manual)}</td></tr>`).join('')}</table>
   <p class="sub mt">規劃中但尚未提供的項目：白米粥（以十倍粥／七倍粥代替）。</p></div>`;
 
