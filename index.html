@@ -647,7 +647,7 @@ const SEVERE = [
   ['breath','呼吸困難、喘鳴、呼吸很費力'],['swell','嘴唇、舌頭或喉嚨腫脹'],
   ['conscious','意識異常、活力明顯變差、臉色蒼白或癱軟'],['repeatvomit','反覆嘔吐合併上述任一症狀']
 ];
-const UNITS = ['茶匙','湯匙','克','毫升','其他'];
+const UNITS = ['茶匙','湯匙','克','毫升','碗','其他'];
 const MEALS = ['早餐','午餐','晚餐','點心'];
 const TEXTURES = ['稀泥（濃湯狀）','滑順泥（優格狀）','稠泥／壓泥','細碎','碎末','軟塊／手指食物','其他'];
 
@@ -2000,7 +2000,7 @@ const A = {
   saveDiary:async d=>{const note=$('#dnote').value;const file=$('#dphoto').files[0];const cur=S.diary[d.d]||{};cur.note=note;cur.tag=($('#dtag').value||'').trim().slice(0,6);
     if(file){try{cur.photo=await resizeImg(file);}catch(e){toast('照片讀取失敗');}}
     S.diary[d.d]=cur;if(save())toast('已儲存日記');render();},
-  delPhoto:d=>{if(S.diary[d.d])delete S.diary[d.d].photo;save();render();},
+  delPhoto:d=>ask('確定刪除這張照片？刪除後無法復原。','刪除',true).then(y=>{if(!y)return;if(S.diary[d.d])delete S.diary[d.d].photo;save();render();toast('已刪除照片');}),
   saveBulk:()=>{document.querySelectorAll('#bulk input').forEach(i=>{const s=stOf(i.value);if(i.checked&&s!=='tried')S.fstat[i.value]='tried';if(!i.checked&&s==='tried')S.fstat[i.value]='untried';});save();toast('已更新已嘗試食材');render();},
   copyExport:async()=>{const t=JSON.stringify(S);try{await navigator.clipboard.writeText(t);markBackup();toast('已複製備份文字，請貼到安全的地方保存');}catch(e){A.showExport();toast('無法自動複製，請手動全選下方文字複製');}},
   showExport:()=>{$('#expbox').innerHTML=`<textarea class="mt" style="min-height:160px;font-size:12px" readonly>${esc(JSON.stringify(S))}</textarea>`;const ta=$('#expbox textarea');ta.focus();ta.select();markBackup();},
