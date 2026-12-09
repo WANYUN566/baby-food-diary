@@ -1894,7 +1894,7 @@ function logTrial(trialId,logId,date){
    <section class="stp-sec">${stepH(2,'怎麼做的','有選食譜會自動帶入')}<input type="text" name="method" value="${esc(v.method||'')}" placeholder="例如：蒸熟打泥，加開水調稀"></section>
    <section class="stp-sec">${stepH(3,'吃完後寶寶的狀況','都正常就維持預設值，並勾「無明顯異常」')}
    <details class="more-d" ${(v.skin&&v.skin!=='正常')||(v.vd&&v.vd!=='無')||(v.stool&&v.stool!=='正常')?'open':''}><summary>更多細項：皮膚、嘔吐腹瀉、排便（有狀況再展開，沒展開就是「正常／無」）</summary><div class="grid g3"><div><label class="f">皮膚狀況</label><select name="skin">${opt(['正常','嘴邊泛紅','紅疹','其他'],v.skin)}</select></div><div><label class="f">嘔吐或腹瀉</label><select name="vd">${opt(['無','嘔吐','腹瀉','嘔吐及腹瀉'],v.vd)}</select></div><div><label class="f">排便狀況</label><select name="stool">${opt(['正常','未排便','較稀','較硬','顏色改變','有血絲或黏液','其他'],v.stool)}</select></div></div></details>
-   <label class="f">反應（可複選）</label><div>${REACTIONS.map(([k,n])=>`<label class="ck"><input type="checkbox" name="r" value="${k}" ${(v.reactions||[]).includes(k)?'checked':''}>${n}</label>`).join('')}</div></section>
+   <label class="f">反應（可複選）</label><div>${REACTIONS.map(([k,n])=>`<label class="ck"><input type="checkbox" name="r" value="${k}" ${(v.reactions||[]).includes(k)?'checked':''}>${n}</label>`).join('')}</div><div id="rxwarn" class="notice danger mt" style="display:none"><b>🚨 若寶寶有任何不適，請馬上就醫。</b>出現呼吸困難、嘴唇或舌頭腫脹、意識異常，請立即撥打 <b>119</b>。</div></section>
    <section class="stp-sec">${stepH(4,'確認有沒有嚴重症狀','沒有就不用勾；有任何一項請立即撥打 119')}
    <div class="notice danger"><b>嚴重症狀</b>（勾選後會顯示立即就醫提醒）<div>${SEVERE.map(([k,n])=>`<label class="ck"><input type="checkbox" name="sv" value="${k}" ${(v.severe||[]).includes(k)?'checked':''}>${n}</label>`).join('')}</div></div>
 </section>
@@ -1903,6 +1903,7 @@ function logTrial(trialId,logId,date){
    <label class="f">家長備註</label><textarea name="note">${esc(v.note||'')}</textarea></section>
    <div class="row mt">${old?'<button class="btn sm ghost" type="button" id="delL">刪除</button>':''}<span class="sp"></span><button class="btn sec" type="button" data-a="close">取消</button><button class="btn" type="submit">儲存</button></div></form>`,{onMount:m=>{
     if(old)m.querySelector('#delL').onclick=()=>ask('確定刪除這筆試吃紀錄？','刪除',true).then(y=>{if(y){S.logs=S.logs.filter(l=>l.id!==old.id);save();render();}});
+    {const lf=m.querySelector('#lf');const upd=()=>{const bad=[...lf.querySelectorAll('input[name=r]:checked')].some(x=>x.value!=='none')||lf.querySelectorAll('input[name=sv]:checked').length>0;const w=lf.querySelector('#rxwarn');if(w)w.style.display=bad?'block':'none';};lf.addEventListener('change',upd);upd();}
     m.querySelector('#lf').onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target);
       const rec={id:old?old.id:uid(),trialId:t?t.id:null,foodId:fid,date:fd.get('date'),amt:fd.get('amt'),unit:fd.get('unit'),method:fd.get('method'),finished:fd.get('finished'),skin:fd.get('skin'),vd:fd.get('vd'),stool:fd.get('stool'),reactions:fd.getAll('r'),severe:fd.getAll('sv'),other:fd.get('other'),note:fd.get('note')};
       if(old)Object.assign(old,rec);else S.logs.push(rec);
