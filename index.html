@@ -1359,7 +1359,7 @@ function showAdvisory(foodName){
 const NAV = [
   ['home','🏠','首頁'],['calendar','📅','月曆總覽'],['diary','📔','寶寶日記（照片・心情）'],['lessons','🎀','副食品課程卡'],
   ['roadmap','🗺','新手食材地圖'],['g','記錄'],['trials','🥄','試敏（新食材觀察）'],['meals','🍽','飲食紀錄（吃了什麼）'],['tried','✅','我的食材清單'],
-  ['g','資料庫'],['foods','🥕','食材資料庫'],['recipes','📖','食譜專區'],['giaretti','🫙','Giaretti 調理機'],
+  ['g','資料庫'],['foods','🥕','食材資料庫'],['recipes','📖','食譜專區'],['giaretti','🫙','副食品調理機'],
   ['g','其他'],['guide','❓','操作指引'],['stats','📊','飲食統計'],['profile','👶','寶寶資料設定'],['safety','🛡','安全須知與來源'],['terms','📄','使用須知與免責聲明'],['data','💾','資料備份']
 ];
 const NAV_BG={home:'#F5D9BD',calendar:'#E5EBDD',diary:'#F3DFD8',lessons:'#F5E8C5',roadmap:'#E5EBDD',trials:'#F5D9BD',meals:'#F5E8C5',tried:'#E5EBDD',foods:'#F5D9BD',recipes:'#F3DFD8',giaretti:'#E5EBDD',guide:'#F5E8C5',stats:'#E5EBDD',profile:'#F5D9BD',safety:'#E5EBDD',terms:'#F5E8C5',data:'#F5E8C5',more:'#F5E8C5'};
@@ -1599,7 +1599,7 @@ function vRecipe(id){
   <dt>過敏原提醒</dt><dd>${al.length?`<span class="chip st-reaction">⚠ 含常見致敏食物：${al.map(f=>esc(f.n)).join('、')}</span>`:'不含常見主要致敏食物（任何新食物仍需觀察）'}</dd>
   <dt>保存方式</dt><dd>${esc(r.storage)}</dd><dt>加熱方式</dt><dd>${esc(r.reheat)}</dd>
   <dt>注意事項</dt><dd><ul style="margin:0;padding-left:18px">${r.notes.concat(['不添加鹽、糖、蜂蜜及不適合嬰兒的調味料。','寶寶不想吃時不強迫，記錄實際吃下的量即可。']).map(n=>`<li>${esc(n)}</li>`).join('')}</ul></dd></dl>
-  <div class="sec-t">🫙 Giaretti GT-MEB01 使用標示</div>
+  <div class="sec-t">🫙 調理機使用標示（資料以 GT-MEB01 說明書為準）</div>
   <div class="card" style="background:var(--beige)"><dl class="kv">
    <dt>是否適合使用</dt><dd>${fitChip(g.fit)}</dd>
    <dt>建議原廠模式</dt><dd>${g.mode?`<b>「${esc(g.mode)}」</b>　${esc(g.basis||'')}`:(g.fit==='小量不適用'?esc(GT_STD_MODE)+'；想一次做大量時，可改做成米泥，參考「輔食」模式。':'—')}</dd>
@@ -1612,7 +1612,7 @@ function vRecipe(id){
 function fitChip(f){return {'可對照':'<span class="chip st-tried">說明書有對應模式</span>','小量不適用':'<span class="chip st-observing">小量不適用，請手動</span>','待確認':'<span class="pending">可能適用，模式尚待說明書確認</span>','不建議':'<span class="chip st-paused">不建議使用調理機</span>','不需要':'<span class="chip st-untried">不需要調理機</span>'}[f]||esc(f);}
 
 /* ===================== Giaretti 專區 ===================== */
-VIEWS.giaretti = () => `<h1>🫙 Giaretti GT-MEB01 調理機專區</h1><p class="sub">以下資訊已對照原廠紙本說明書；說明書沒寫的，本工具不自行假設。</p>
+VIEWS.giaretti = () => `<h1>🫙 副食品調理機專區</h1><div class="notice warn">以下資料以 <b>GT-MEB01</b> 原廠說明書為準，<b>其他機型請以自己的說明書為準</b>（水位、模式名稱、能否加熱都可能不同）。</div><p class="sub mt">說明書沒寫的，本工具不自行假設。</p>
   <div class="notice">✅ <b>已對照原廠說明書確認</b>：模式名稱、水位、操作方式、安全警告與清潔方式。本頁只整理和副食品有關的內容；說明書中加了蜂蜜、糖、鹽或以牛奶為主的大人食譜不收錄（<b>蜂蜜一歲以下不可食用</b>）。</div>
   <div class="card mt"><h2>商品資訊</h2><table class="tbl"><tr><th>項目</th><th>內容</th><th>來源</th></tr>${GT_INFO.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td><a href="${esc(SOURCES[r[3]].u)}" target="_blank" rel="noopener">${esc(r[2])}</a></td></tr>`).join('')}</table></div>
   <div class="card mt"><h2>說明書確認的模式</h2>
