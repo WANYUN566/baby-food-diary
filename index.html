@@ -2002,9 +2002,9 @@ const A = {
     S.diary[d.d]=cur;if(save())toast('已儲存日記');render();},
   delPhoto:d=>{if(S.diary[d.d])delete S.diary[d.d].photo;save();render();},
   saveBulk:()=>{document.querySelectorAll('#bulk input').forEach(i=>{const s=stOf(i.value);if(i.checked&&s!=='tried')S.fstat[i.value]='tried';if(!i.checked&&s==='tried')S.fstat[i.value]='untried';});save();toast('已更新已嘗試食材');render();},
-  copyExport:async()=>{const t=JSON.stringify(S);try{await navigator.clipboard.writeText(t);toast('已複製備份文字，請貼到安全的地方保存');}catch(e){A.showExport();toast('無法自動複製，請手動全選下方文字複製');}},
-  showExport:()=>{$('#expbox').innerHTML=`<textarea class="mt" style="min-height:160px;font-size:12px" readonly>${esc(JSON.stringify(S))}</textarea>`;const ta=$('#expbox textarea');ta.focus();ta.select();},
-  dlExport:()=>{try{const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`寶寶飲食小管家備份-${today()}.json`;document.body.appendChild(a);a.click();a.remove();}catch(e){toast('此環境不支援下載，請改用複製');}},
+  copyExport:async()=>{const t=JSON.stringify(S);try{await navigator.clipboard.writeText(t);markBackup();toast('已複製備份文字，請貼到安全的地方保存');}catch(e){A.showExport();toast('無法自動複製，請手動全選下方文字複製');}},
+  showExport:()=>{$('#expbox').innerHTML=`<textarea class="mt" style="min-height:160px;font-size:12px" readonly>${esc(JSON.stringify(S))}</textarea>`;const ta=$('#expbox textarea');ta.focus();ta.select();markBackup();},
+  dlExport:()=>{try{const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`寶寶飲食小管家備份-${today()}.json`;document.body.appendChild(a);a.click();a.remove();markBackup();}catch(e){toast('此環境不支援下載，請改用複製');}},
   doImport:async()=>{let txt=$('#imptext').value.trim();const f=$('#impfile').files[0];if(f)txt=await f.text();if(!txt){toast('請選擇檔案或貼上備份文字');return;}
     let d;try{d=JSON.parse(txt);}catch(e){toast('格式錯誤，無法讀取');return;}
     if(!d||typeof d!=='object'||!('baby' in d)||!Array.isArray(d.meals)){toast('這不是寶寶飲食小管家的備份資料');return;}
@@ -2259,7 +2259,21 @@ VIEWS.guide = () => `<h1>操作指引</h1><p class="sub">第一次使用？跟�
   <div class="notice danger mt"><b>🚨</b> 出現呼吸困難、嘴唇／舌頭／喉嚨腫脹、意識異常等情況，請立即撥打 <b>119</b> 或前往急診。</div>`;
 A.resetTips=()=>{S.hideTips={};save();toast('已重新顯示所有小提示');render();};
 
+/* ===================== 備份提醒（盲測後新增） ===================== */
+function markBackup(){S.lastBackup=today();save();}
+function firstRecordDate(){const ds=[].concat(S.meals.map(m=>m.date),S.logs.map(l=>l.date),S.trials.map(t=>t.start),Object.keys(S.diary||{})).filter(Boolean).sort();return ds[0]||null;}
+function backupNudge(){
+  const t=today();if(S.nudgeDay===t)return;
+  const first=firstRecordDate();if(!first)return;
+  const since=S.lastBackup||first;const n=daysBetween(since,t);if(n<3)return;
+  S.nudgeDay=t;save();
+  const line=S.lastBackup?`已經 ${n} 天沒備份了，要現在備份嗎？`:`開始記錄 ${n} 天了，還沒有備份過，要現在備份嗎？`;
+  const m=modal('⚠ 提醒備份',`<p><b>紀錄只存在這支手機</b>，換手機或清除瀏覽器資料就會不見。</p><p>${line}</p><div class="row mt"><span class="sp"></span><button class="btn sec" id="bkLater">今天先不要</button><button class="btn" id="bkNow">現在備份</button></div>`);
+  m.querySelector('#bkLater').onclick=()=>closeModal();
+  m.querySelector('#bkNow').onclick=()=>{closeModal();location.hash='data';render();};
+}
+
 render();
-if(!S.onboarded)setTimeout(()=>startTour(0),300);else if(!S.termsSeen)setTimeout(showTermsIntro,400);
+if(!S.onboarded)setTimeout(()=>startTour(0),300);else if(!S.termsSeen)setTimeout(showTermsIntro,400);else setTimeout(backupNudge,500);
 
 </script></body></html>
