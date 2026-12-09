@@ -592,6 +592,7 @@ details.more-d{margin:6px 0 10px}details.more-d>summary{cursor:pointer;font-size
  .stepper li .sp{flex:1 1 calc(100% - 50px);min-width:0}
 }
 .voicebox{padding:12px 14px}.voicebox .vrow{display:flex;gap:8px;align-items:center}.voicebox .vrow input{flex:1;min-width:0;border:1.5px solid #F0D9C2;border-radius:14px;padding:11px 12px;background:#FFFDF9;outline:none}.voicebox .vrow input:focus{border-color:#E9A15B}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box}
 </style></head>
 <body><div class="app"><aside class="side"><div class="brand"><span id="logo"></span><div><b>寶寶飲食小管家</b><small>副食品成長日記</small></div></div><nav class="nav" id="nav"></nav>
 <div class="notice" style="margin-top:14px;font-size:12px">本工具僅協助記錄，不能診斷過敏或取代醫師建議。緊急狀況請撥 <b>119</b>。</div></aside>
@@ -1915,7 +1916,7 @@ function logTrial(trialId,logId,date){
 /* ===================== 表單：飲食紀錄 ===================== */
 function mealForm(opt={}){
   const old=opt.id?S.meals.find(m=>m.id===opt.id):null;const r=opt.recipe?R.find(x=>x.id===opt.recipe):null;
-  const v=old||{date:opt.date||today(),meal:opt.meal||guessMeal(),name:r?r.name:'',foods:r?[...new Set(recFoods(r))]:(opt.foods||(opt.food?[opt.food]:[])),amt:opt.amt||'',unit:opt.unit||'湯匙',tex:r?texGuess(r):'',method:r?'依食譜「'+r.name+'」製作':'',recipeId:r?r.id:null};
+  const v=old||{date:opt.date||today(),meal:opt.meal||guessMeal(),name:r?r.name:(opt.name||''),foods:r?[...new Set(recFoods(r))]:(opt.foods||(opt.food?[opt.food]:[])),amt:opt.amt||'',unit:opt.unit||'湯匙',tex:r?texGuess(r):'',method:r?'依食譜「'+r.name+'」製作':'',recipeId:r?r.id:null};
   let sel=new Set(v.foods||[]);
   const opts=(arr,val)=>arr.map(o=>`<option ${o===val?'selected':''}>${o}</option>`).join('');
   const m=modal(`${old?'編輯':'新增'}飲食紀錄`,`<form id="mf">
@@ -2289,8 +2290,13 @@ function voiceFoods(text){
   Object.entries(VOICE_ALIAS).forEach(([n,id])=>names.push([n,id]));
   names.sort((a,b)=>b[0].length-a[0].length);
   let t=text;const hits=[];
-  names.forEach(([n,id])=>{let i;while((i=t.indexOf(n))>=0){hits.push([i,id]);t=t.slice(0,i)+'＿'.repeat(n.length)+t.slice(i+n.length);}});
-  hits.sort((a,b)=>a[0]-b[0]);return [...new Set(hits.map(x=>x[1]))];
+  names.forEach(([n,id])=>{let i;while((i=t.indexOf(n))>=0){hits.push([i,id,n]);t=t.slice(0,i)+'＿'.repeat(n.length)+t.slice(i+n.length);}});
+  hits.sort((a,b)=>a[0]-b[0]);return hits;
+}
+function voiceName(hits){
+  const words=[];let end=-1;
+  hits.forEach(([i,id,n])=>{if(i===end&&words.length)words[words.length-1]+=n;else words.push(n);end=i+n.length;});
+  return [...new Set(words)].join('、');
 }
 function voiceParse(raw){
   const text=String(raw||'').replace(/\s+/g,'');
@@ -2302,9 +2308,9 @@ function voiceParse(raw){
   let meal='';if(/早餐|早上/.test(text))meal='早餐';else if(/午餐|中午/.test(text))meal='午餐';else if(/晚餐|晚上/.test(text))meal='晚餐';else if(/點心|下午/.test(text))meal='點心';
   const d=new Date();if(/前天/.test(text))d.setDate(d.getDate()-2);else if(/昨天/.test(text))d.setDate(d.getDate()-1);else if(/明天/.test(text))d.setDate(d.getDate()+1);
   const date=fmt(d);
-  const foods=voiceFoods(text);
+  const hits=voiceFoods(text);const foods=[...new Set(hits.map(x=>x[1]))];const name=voiceName(hits);
   const intent=/試/.test(text)?'trial':(foods.length?'meal':'');
-  return {intent,foods,amt:amt===''?'':String(amt),unit,meal,date};
+  return {intent,foods,name,amt:amt===''?'':String(amt),unit,meal,date};
 }
 A.voiceFill=()=>{
   const el=$('#vtext');const txt=el?el.value.trim():'';
@@ -2317,7 +2323,7 @@ A.voiceFill=()=>{
     planTrial(r.foods[0]);
     setTimeout(()=>{const s=document.querySelector('#tf [name=start]');if(s&&r.date)s.value=r.date;},50);
   }else{
-    mealForm({foods:r.foods,amt:r.amt,unit:r.unit||undefined,meal:r.meal||undefined,date:r.date});
+    mealForm({foods:r.foods,name:r.name,amt:r.amt,unit:r.unit||undefined,meal:r.meal||undefined,date:r.date});
   }
   if(el)el.value='';
 };
