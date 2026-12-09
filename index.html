@@ -591,6 +591,7 @@ details.more-d{margin:6px 0 10px}details.more-d>summary{cursor:pointer;font-size
  .helpfab .hq{font-size:22px}
  .stepper li .sp{flex:1 1 calc(100% - 50px);min-width:0}
 }
+.voicebox{padding:12px 14px}.voicebox .vrow{display:flex;gap:8px;align-items:center}.voicebox .vrow input{flex:1;min-width:0;border:1.5px solid #F0D9C2;border-radius:14px;padding:11px 12px;background:#FFFDF9;outline:none}.voicebox .vrow input:focus{border-color:#E9A15B}
 </style></head>
 <body><div class="app"><aside class="side"><div class="brand"><span id="logo"></span><div><b>寶寶飲食小管家</b><small>副食品成長日記</small></div></div><nav class="nav" id="nav"></nav>
 <div class="notice" style="margin-top:14px;font-size:12px">本工具僅協助記錄，不能診斷過敏或取代醫師建議。緊急狀況請撥 <b>119</b>。</div></aside>
@@ -1443,6 +1444,7 @@ VIEWS.home = () => {
   const recTitle=recs.length?'最近使用與收藏的食譜':'推薦從這些食譜開始';
   if(!recs.length)recs=R.filter(r=>r.stages.includes('early')).slice(0,3);
   return `<button class="btn or bigcta" data-a="addMeal">🍽 記一餐</button>
+  <div class="card voicebox mb"><label class="f" for="vtext">🎤 用一句話記錄</label><div class="vrow"><input id="vtext" placeholder="例：午餐吃了半碗粥" autocomplete="off"><button class="btn" data-a="voiceFill">幫我填</button></div><div class="sub" style="margin:6px 0 0">點輸入框，再按手機鍵盤上的 🎤 就能用說的。會先幫你填好表單，確認後再按儲存。</div></div>
   ${!b.name?`<div class="notice warn mb">👋 歡迎！請先到 <a href="#profile">寶寶資料設定</a> 填寫暱稱與出生日期，系統才能計算月齡。</div>`:''}
   ${starterSteps()}
   <div class="hero">${DOODLES}<div class="mascot">${MASCOT}</div><div class="sp"><div class="sub" style="margin:0">${zhDate(t)}</div><div class="nm">${esc(b.name||'寶寶')}${b.birth?`<span style="font-size:15px;font-weight:500"> ・ ${ageText()}</span>`:''}</div>${stageHint()}</div></div>
@@ -1913,7 +1915,7 @@ function logTrial(trialId,logId,date){
 /* ===================== 表單：飲食紀錄 ===================== */
 function mealForm(opt={}){
   const old=opt.id?S.meals.find(m=>m.id===opt.id):null;const r=opt.recipe?R.find(x=>x.id===opt.recipe):null;
-  const v=old||{date:opt.date||today(),meal:guessMeal(),name:r?r.name:'',foods:r?[...new Set(recFoods(r))]:(opt.food?[opt.food]:[]),unit:'湯匙',tex:r?texGuess(r):'',method:r?'依食譜「'+r.name+'」製作':'',recipeId:r?r.id:null};
+  const v=old||{date:opt.date||today(),meal:opt.meal||guessMeal(),name:r?r.name:'',foods:r?[...new Set(recFoods(r))]:(opt.foods||(opt.food?[opt.food]:[])),amt:opt.amt||'',unit:opt.unit||'湯匙',tex:r?texGuess(r):'',method:r?'依食譜「'+r.name+'」製作':'',recipeId:r?r.id:null};
   let sel=new Set(v.foods||[]);
   const opts=(arr,val)=>arr.map(o=>`<option ${o===val?'selected':''}>${o}</option>`).join('');
   const m=modal(`${old?'編輯':'新增'}飲食紀錄`,`<form id="mf">
@@ -2279,6 +2281,46 @@ function backupNudge(){
   m.querySelector('#bkLater').onclick=()=>closeModal();
   m.querySelector('#bkNow').onclick=()=>{closeModal();location.hash='data';render();};
 }
+
+/* ===================== 一句話記錄（本機關鍵字比對，不上傳） ===================== */
+const VOICE_ALIAS={'白粥':'rice','米粥':'rice','十倍粥':'rice','七倍粥':'rice','五倍粥':'rice','粥':'rice','米糊':'rice','胡蘿蔔':'carrot','番薯':'sweetpotato','綠花椰菜':'broccoli','綠花椰':'broccoli','白花椰菜':'cauliflower','白花椰':'cauliflower','全蛋':'egg','豆漿':'soy','優格':'yogurt','米精':'ricecereal','米粉':'ricecereal','龍眼':'lychee','橘子':'orange','柳丁':'orange'};
+function voiceFoods(text){
+  const names=[];allFoods().forEach(f=>{String(f.n).replace(/（[^）]*）/g,'').split('／').forEach(n=>{n=n.trim();if(n)names.push([n,f.id]);});});
+  Object.entries(VOICE_ALIAS).forEach(([n,id])=>names.push([n,id]));
+  names.sort((a,b)=>b[0].length-a[0].length);
+  let t=text;const hits=[];
+  names.forEach(([n,id])=>{let i;while((i=t.indexOf(n))>=0){hits.push([i,id]);t=t.slice(0,i)+'＿'.repeat(n.length)+t.slice(i+n.length);}});
+  hits.sort((a,b)=>a[0]-b[0]);return [...new Set(hits.map(x=>x[1]))];
+}
+function voiceParse(raw){
+  const text=String(raw||'').replace(/\s+/g,'');
+  const CN={'一':1,'二':2,'兩':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9,'十':10};
+  const UNIT={'碗':'碗','湯匙':'湯匙','茶匙':'茶匙','匙':'湯匙','克':'克','公克':'克','g':'克','毫升':'毫升','ml':'毫升','cc':'毫升'};
+  let amt='',unit='';
+  const m=text.match(/(半|[0-9]+(?:\.[0-9]+)?|[一二兩三四五六七八九十])(?:個)?(公克|湯匙|茶匙|毫升|碗|匙|克|ml|cc|g)(半)?/i);
+  if(m){amt=m[1]==='半'?0.5:(CN[m[1]]||parseFloat(m[1]));if(m[3])amt+=0.5;unit=UNIT[m[2].toLowerCase()]||'';}
+  let meal='';if(/早餐|早上/.test(text))meal='早餐';else if(/午餐|中午/.test(text))meal='午餐';else if(/晚餐|晚上/.test(text))meal='晚餐';else if(/點心|下午/.test(text))meal='點心';
+  const d=new Date();if(/前天/.test(text))d.setDate(d.getDate()-2);else if(/昨天/.test(text))d.setDate(d.getDate()-1);else if(/明天/.test(text))d.setDate(d.getDate()+1);
+  const date=fmt(d);
+  const foods=voiceFoods(text);
+  const intent=/試/.test(text)?'trial':(foods.length?'meal':'');
+  return {intent,foods,amt:amt===''?'':String(amt),unit,meal,date};
+}
+A.voiceFill=()=>{
+  const el=$('#vtext');const txt=el?el.value.trim():'';
+  if(!txt){toast('請先輸入或用麥克風說一句話');if(el)el.focus();return;}
+  const r=voiceParse(txt);
+  if(!r.foods.length){modal('這句話我看不懂',`<p>找不到食材名稱。可以試試這樣說：</p><ul><li>今天要試蛋黃</li><li>午餐吃了半碗粥</li><li>早上吃了兩湯匙南瓜</li></ul><p class="sub">只認得小管家食材資料庫裡的食材名稱。</p>`);return;}
+  if(r.foods.includes('honey')){toast('一歲以下不可食用蜂蜜');return;}
+  if(r.intent==='trial'){
+    if(r.foods.length>1)toast('一次只試一種新食材，先幫你打開「'+getFood(r.foods[0]).n+'」');
+    planTrial(r.foods[0]);
+    setTimeout(()=>{const s=document.querySelector('#tf [name=start]');if(s&&r.date)s.value=r.date;},50);
+  }else{
+    mealForm({foods:r.foods,amt:r.amt,unit:r.unit||undefined,meal:r.meal||undefined,date:r.date});
+  }
+  if(el)el.value='';
+};
 
 render();
 if(!S.onboarded)setTimeout(()=>startTour(0),300);else if(!S.termsSeen)setTimeout(showTermsIntro,400);else setTimeout(backupNudge,500);
