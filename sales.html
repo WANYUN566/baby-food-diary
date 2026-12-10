@@ -64,6 +64,35 @@ section,.honest{scroll-margin-top:64px}
 .bye p{margin:0;font-size:18px;font-weight:700;color:#8A4B12;letter-spacing:.05em}
 .contact{text-align:center;margin:18px 0 6px;font-size:15px;color:#6B5545}
 .contact a{color:#06A048;font-weight:600}
+
+/* ---- 為什麼想做 ---- */
+.why{background:#fff;border-radius:18px;padding:20px 18px 18px;box-shadow:0 1px 6px rgba(0,0,0,.06);margin:0 0 28px}
+.why h2{margin:0 0 6px}
+.why p{margin:0 0 12px;color:#4E3A2C}
+.gather{display:block;width:100%;max-width:340px;height:auto;margin:2px auto 10px}
+.note{animation:gather 7s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.n2{animation-delay:.25s}.n3{animation-delay:.5s}
+@keyframes gather{0%,12%{transform:translate(0,0) rotate(var(--r));opacity:1}
+ 45%{transform:translate(var(--dx),var(--dy)) rotate(0) scale(.35);opacity:0}
+ 46%,88%{transform:translate(var(--dx),var(--dy)) scale(.35);opacity:0}
+ 100%{transform:translate(0,0) rotate(var(--r));opacity:1}}
+.bk{animation:bkpop 7s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bkpop{0%,40%{transform:scale(1)}48%{transform:scale(1.08)}56%,100%{transform:scale(1)}}
+.bl{stroke-dasharray:44;stroke-dashoffset:44;animation:bline 7s ease-in-out infinite}
+.bl2{animation-delay:.2s}.bl3{animation-delay:.4s}
+@keyframes bline{0%,45%{stroke-dashoffset:44}60%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:44}}
+.bh{animation:bh 7s ease-in-out infinite;transform-box:fill-box;transform-origin:center;opacity:0}
+@keyframes bh{0%,58%{opacity:0;transform:scale(.4)}66%{opacity:1;transform:scale(1.15)}72%,90%{opacity:1;transform:scale(1)}100%{opacity:0}}
+.qs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.qs span{background:#FFF1E2;color:#8A4B12;border-radius:99px;padding:5px 12px;font-size:15px;font-weight:600}
+.js .why.rv .qs span{opacity:0;transform:translateY(8px) scale(.9);transition:opacity .5s ease,transform .5s ease}
+.js .why.rv.in .qs span{opacity:1;transform:none}
+.js .why.rv.in .qs span:nth-child(2){transition-delay:.35s}.js .why.rv.in .qs span:nth-child(3){transition-delay:.7s}
+.wish{background:#FFF6EC;border-left:4px solid #E9A15B;border-radius:10px;padding:12px 14px;margin:4px 0 0!important}
+.wish b{color:#8A4B12}
+.beat{display:inline-block;color:#E07A7A;animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.3)}30%{transform:scale(1)}45%{transform:scale(1.2)}}
+@media (prefers-reduced-motion:reduce){.note{opacity:0}.bl{stroke-dashoffset:0}.bh{opacity:1}.js .why.rv .qs span{opacity:1;transform:none}}
 /* ---- 圖案與小動畫 ---- */
 .hero{display:block;width:100%;max-width:340px;height:auto;margin:6px auto 4px}
 .fl{animation:bob 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
@@ -105,7 +134,7 @@ section,.honest{scroll-margin-top:64px}
 <body>
 <div class="bgart" aria-hidden="true"></div>
 <nav class="tabs" aria-label="頁面導覽"><div class="in">
-  <a href="#notice">購買須知</a><a href="#features">功能</a><a href="#screens">實際畫面</a><a href="#nots">不會做的事</a><a href="#how">怎麼拿到</a><a href="#price">價格</a><a href="#faq">常見問題</a><a href="#contact">聯絡我</a>
+  <a href="#why">為什麼做</a><a href="#notice">購買須知</a><a href="#features">功能</a><a href="#screens">實際畫面</a><a href="#nots">不會做的事</a><a href="#how">怎麼拿到</a><a href="#price">價格</a><a href="#faq">常見問題</a><a href="#contact">聯絡我</a>
 </div></nav>
 <div class="wrap">
 
@@ -135,6 +164,31 @@ section,.honest{scroll-margin-top:64px}
   <h1>寶寶飲食小管家<br><span style="white-space:nowrap">把寶寶吃的每一口，</span><span style="white-space:nowrap">好好記下來</span></h1>
   <p class="lead">寶寶今天吃了什麼、哪樣食物在試吃第幾天、吃完後的狀況，打開手機就能記。</p>
 </header>
+
+<section class="why rv" id="why">
+  <h2>☁️ 為什麼想做這個小工具？</h2>
+  <svg class="gather" viewBox="0 0 300 130" role="img" aria-label="散落的紀錄便條，一張張收進同一支手機裡">
+    <g class="note n1" style="--dx:181px;--dy:33px;--r:-8deg"><rect x="18" y="16" width="66" height="34" rx="5" fill="#FFF1C9" stroke="#EFCF7A" stroke-width="1.5"/><text x="51" y="38" text-anchor="middle" font-size="12" fill="#8A4B12" font-weight="700">吃了什麼</text></g>
+    <g class="note n2" style="--dx:127px;--dy:-17px;--r:6deg"><rect x="72" y="66" width="66" height="34" rx="5" fill="#E4F1DA" stroke="#A9CF90" stroke-width="1.5"/><text x="105" y="88" text-anchor="middle" font-size="12" fill="#4F7A38" font-weight="700">第幾天</text></g>
+    <g class="note n3" style="--dx:191px;--dy:-37px;--r:-4deg"><rect x="8" y="86" width="66" height="34" rx="5" fill="#FBE0DF" stroke="#EBA9A6" stroke-width="1.5"/><text x="41" y="108" text-anchor="middle" font-size="12" fill="#A0463F" font-weight="700">有沒有反應</text></g>
+    <g class="bk">
+      <rect x="200" y="8" width="66" height="116" rx="13" fill="#fff" stroke="#E9A15B" stroke-width="3"/>
+      <rect x="223" y="14" width="20" height="4" rx="2" fill="#F2D3B0"/>
+      <rect x="208" y="26" width="50" height="14" rx="4" fill="#E9A15B"/><text x="233" y="36.5" text-anchor="middle" font-size="8" fill="#4A2A10" font-weight="700">記一餐</text>
+      <g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path class="bl" d="M210 56 l3 3 l6 -6" stroke="#6DAA4F"/><path class="bl" d="M224 56 h28" stroke="#F2C48D"/>
+        <path class="bl bl2" d="M210 74 l3 3 l6 -6" stroke="#6DAA4F"/><path class="bl bl2" d="M224 74 h24" stroke="#F2C48D"/>
+        <path class="bl bl3" d="M210 92 l3 3 l6 -6" stroke="#6DAA4F"/><path class="bl bl3" d="M224 92 h28" stroke="#F2C48D"/>
+      </g>
+      <path class="bh" d="M233 106 c-4 -6 -12 0 -6 6 l6 5 l6 -5 c6 -6 -2 -12 -6 -6z" fill="#F4A3A3"/>
+    </g>
+  </svg>
+  <p>開始接觸寶寶副食品後，才發現需要記錄的事情真的不少。</p>
+  <div class="qs"><span>今天吃了什麼？</span><span>新食材試吃到第幾天？</span><span>吃完有沒有出現什麼反應？</span></div>
+  <p>這些小細節很容易分散在不同地方，想找之前的紀錄時，也常常要花時間翻找。</p>
+  <p>所以我想做一個簡單的小工具，把寶寶的飲食、食材試吃和反應紀錄整理在一起。</p>
+  <p class="wish"><b>希望讓爸媽少一點整理紀錄的麻煩，把更多心力留給陪伴寶寶的日常。<span class="beat">♡</span></b></p>
+</section>
 
 <div class="honest" id="notice">
   <h2>⚠ 買之前請先看這裡</h2>
